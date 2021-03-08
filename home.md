@@ -8,11 +8,11 @@
 
 ![Patent-Figure-1-Architecture](uploads/29c36f7d7ac0d0bc7332d9980dcf3a71/Patent-Figure-1-Architecture.jpg)
 
-- Generic BlockChain CryptoToken = Ethereum based smart contract using an Escrow like system that feeds the “Real” POW hash codes to Smart Contract to check consensus.
-- Communication Component = ipfs pub/sub using Gossip protocol
+- Generic BlockChain CryptoToken = Ethereum based smart contract using an Escrow like system that feeds the “Real” POW hash codes to Smart Contract to check consensus. [Repo](https://gitlab.geniusventures.io:8486/GeniusVentures/pay-channel-eth/-/wikis/Genius-Tokens-Smart-Contract-Repo)
+- Communication Component = ipfs pub/sub using Gossip protocol. [Repo](https://gitlab.geniusventures.io:8486/GeniusVentures/ipfs-pubsub/-/wikis/IPFS-Pub-Sub-Gossip-CPP)
 - Proof of Work Component = partially built, but gathers all “real” POW from all nodes and passes them to the smart contract for consensus check
 - Directed Acyclic CryptoToken = Partially built DAG system built off of Nano, still need to add POW interface
-- Distributed File System = ipfs-lite (already built)
+- Distributed File System = ipfs-lite (already built) [Repo](https://gitlab.geniusventures.io:8486/GeniusVentures/ipfs-lite-cpp/-/wikis/IPFS-Lite-in-CPP)
 - Delivery/Storage Component – LevelDB with ipfs backing, CRDT library needs to be integrated as full DAG is stored on ifps and branch roots and sub-branches need to be synchronized
   - https://arxiv.org/abs/2004.00107 paper on similar system
   - CRDT cpp library is available, ipfs-lite, levelDB, ifps pub/sub gossip are already integrated.
