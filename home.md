@@ -1,4 +1,4 @@
-# Home Page os GeniusTokens Project
+# Home Page of GeniusTokens Project
 
 ## This is the general flow of the Genius Tokens system
 
