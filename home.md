@@ -20,3 +20,7 @@
 - Processing Component = Work to be done by for integration with Games/App Shader/OpenCL processing will be part of SDK.
 - Software Development Kit API = work to be done for interface to Processing Component and checking wallet balance for In-App Purchases. [Wiki/Repo](https://gitlab.geniusventures.io:8486/GeniusVentures/GeniusSDK/-/wikis/Genius-SDK-Home-Page)
 - (Not Shown) Third Party support library, includes cross Platform libraries for Boost, GSL, GTest, Curl, Cryptopp, 25519, flutter, Parabeac, gnostic, grpc, hat-trie, ipfs-lite-cpp, openssl, json, leveldb, libp2p, lmdb rapidjson, restclient-cpp, spdlog [Repo](https://gitlab.geniusventures.io:8486/GeniusVentures/thirdparty)
+
+Please adhere to the coding standards documentation
+
+[Coding Standards.md](https://gitlab.geniusventures.io:8486/GeniusVentures/geniustokens/-/blob/master/Coding%20Standards.md)
