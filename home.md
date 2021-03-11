@@ -24,3 +24,7 @@
 Please adhere to the coding standards documentation
 
 [Coding Standards.md](https://gitlab.geniusventures.io:8486/GeniusVentures/geniustokens/-/blob/master/Coding%20Standards.md)
+
+Also please read this blog about the appropriate way to use git rebase workflows.
+
+[Git Rebase Workflow](https://nvie.com/posts/a-successful-git-branching-model/}
