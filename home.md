@@ -27,4 +27,4 @@ Please adhere to the coding standards documentation
 
 Also please read this blog about the appropriate way to use git rebase workflows.
 
-[Git Rebase Workflow](https://nvie.com/posts/a-successful-git-branching-model/}
+[Git Rebase Workflow](https://nvie.com/posts/a-successful-git-branching-model/)
