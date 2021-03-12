@@ -6,7 +6,7 @@ The code is based off the follow patent
 
 ## This is the general flow of the Genius Tokens system
 
-![Process-Flow](uploads/a3969407e4c549106f25c76caaaac55d/Process-Flow.jpg)
+![Genius CryptoToken Process-Flow](uploads/7c06901ccb98bef634ac2032ff38db7f/Process-Flow-print.jpg)
 
 ## These are the components of the System
 
