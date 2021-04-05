@@ -11,7 +11,42 @@ The readme for how to generate C++ code is in the [README.md](../gRPCForSuperGen
 After a processing block is in the database, the processing nodes (clients device), syncs to the database using CRDT system.  Once they find a node to be processed they use pub/sub to Join or Create pub/sub room for processing a set of blocks.
 
 
+On the SGNUS SDK side, it should be fairly straight forward to make functions for multiple devices, basically using pub/sub over ipfs to communicate to find microjobs.  The node grabbing the job can break it up into 10 microjobs and publish a channel.  The channel could have jobprocessing_%BLOCKID% in which BLOCKID is the CRDT database node that contains the processing information.
 
+Each of these rooms would then have a sub-room which is the microjobs #.  For instance if there are 1,000 sub-blocks to process, then there would be 100 1,000/10 microjob rooms.
 
+jobprocessing_%BLOCKID%_%MICROJOB% pub/sub channel/room
 
+The pub/sub ARE nodes to find microjobs, this is very similar to a game player looking for a lobby to join a peer-to-peer game.
+
+The pub/sub to find jobs is basically a cache of jobs in the queue eventually.
+
+Each processing node will use the function in Genius SDK to get MicroJob and then publish the results.  Right now the processing can be stubbed out like this.
+
+```
+typedef struct JOB {
+  byte *data;                    // source block data to be processed
+  unsigned long blockLen;        // a single block length
+  unsigned long numBlocks;       // Total number of blocks to be processed
+  PUBSUBCHANNEL resultsChannel;  // which channel to publish results to.
+} JOB;
+
+typedef struct MICROJOB {
+  byte *data;
+  unsigned long datalen;
+  PUBSUBCHANNEL resultsChannel;
+  unsigned long resultHash;
+} MICROJOB;
+
+DoProcessing(MICROJOB *mjob) {
+    unsigned long hashCode = 0;
+    for (unsigned long i =0 ;i < mjob->datalen; i++) {
+      hashcode ^= (unsigned long)mjob->data[i];
+    }
+
+    mjob->results = hashCode;
+    AddSGNUSPendingBlock(mjob);
+    PublishResults(mjob);
+   }
+```
 
