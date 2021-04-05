@@ -4,7 +4,7 @@ Pub/Sub in general uses ifps-pubsub library which is using the libp2p [gossip pr
 
 All communications should be defined in OpenAPI yaml files under the project gRPCForSuperGenius.
 
-The readme for how to generate C++ code is in the [README.md](../gRPCForSuperGenius/-/blob/master/README.md) in that project)
+The readme for how to generate C++ code is in the [README.md](../gRPCForSuperGenius/-/blob/master/README.md) in that project
 
 # Processing pub/sub
 
