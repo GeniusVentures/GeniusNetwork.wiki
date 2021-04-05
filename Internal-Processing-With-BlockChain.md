@@ -10,5 +10,5 @@
 * [Temporary Processing DAG]()
 * [Transfer Queue]()
 * [Hash Results]()
-* [IPFS pub/sub]()
+* [IPFS pub/sub](IPFS-Pub-Sub)
 * [Consensus Code]()
