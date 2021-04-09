@@ -7,7 +7,6 @@ All communications should be defined in OpenAPI yaml files under the project gRP
 The readme for how to generate C++ code is in the [README.md](../gRPCForSuperGenius/-/blob/master/README.md) in that project
 
 # Processing pub/sub
-## Jobs / Microjobs allocation
 After a processing block is in the database, the processing nodes (clients device), syncs to the database using CRDT system.  Once they find a node to be processed they use pub/sub to Join or Create pub/sub room for processing a set of blocks.
 
 
@@ -51,7 +50,7 @@ DoProcessing(MICROJOB *mjob) {
 }
 ```
 
-## Handling of processing grid structure changes
+# Handling of processing grid structure changes
 If a host leaves, somebody else will have to take the position by either recreating the microjob list or grabbing it on the first entry into the room.
 
 Also if a peer leaves the room (drops connection) or doesn't respond within XX timelimit for processing, they get kicked out of the room so another can process the data.  Each room (pub/sub topic) also has a limit of # processors to join.  Probably 11 to start.  10 processors and 1 verifier node. The verifier is randomly chosen and it is unknown by anybody even the verifier until all processing is done and they have to submit to SGNUS node that processing is complete and verified.
