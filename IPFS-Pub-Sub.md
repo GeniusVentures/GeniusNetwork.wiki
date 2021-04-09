@@ -48,5 +48,6 @@ DoProcessing(MICROJOB *mjob) {
     AddSGNUSPendingBlock(mjob);
     PublishResults(mjob);
    }
+}
 ```
 
