@@ -7,7 +7,7 @@ All communications should be defined in OpenAPI yaml files under the project gRP
 The readme for how to generate C++ code is in the [README.md](../gRPCForSuperGenius/-/blob/master/README.md) in that project
 
 # Processing pub/sub
-
+## Jobs / Microjobs allocation
 After a processing block is in the database, the processing nodes (clients device), syncs to the database using CRDT system.  Once they find a node to be processed they use pub/sub to Join or Create pub/sub room for processing a set of blocks.
 
 
