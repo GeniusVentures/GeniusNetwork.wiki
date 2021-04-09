@@ -39,5 +39,3 @@ The code is based off the follow patent
 
 [Git Rebase Workflow](https://nvie.com/posts/a-successful-git-branching-model/)
 
-### Related pages
-[Internal Processing With BlockChain](https://gitlab.geniusventures.io:8486/GeniusVentures/geniustokens/-/wikis/Internal-Processing-With-BlockChain)
