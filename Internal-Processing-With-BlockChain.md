@@ -3,7 +3,7 @@
 ![Processing-Diagram](uploads/fa56c87d7dae7c5037af65db6136084d/Processing-Diagram.png)
 
 * [Genius Tokens Flow]()
-* [Super Genius Flow](/../../supergenius/-/wikis/Processing-Workflow)
+* [Super Genius Flow](/../../../supergenius/-/wikis/Processing-Workflow)
 * [AI Blocks]()
   * [Chunk Data Structure]()
 * [Transaction Blocks]()
