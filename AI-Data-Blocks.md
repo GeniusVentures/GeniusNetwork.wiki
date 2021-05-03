@@ -11,15 +11,15 @@ It also is very similar to how a GPU handles tiling.
 # Chunk Data Structure
 
 ```
-typedef struct ProcessChunk {
+typedef struct ProcessSubChunks {
   UUID chunkID;                   // unique process chunk ID
   unsigned long Offset;           // offset into data
-  unsigned long Width;            // width of chunk/block
-  unsigned long Height;           // height of chunk/block
-  unsigned long Stride;           // stride of data chunk
+  unsigned long SubChunkWidth;    // width of subchunk/subblock
+  unsigned long SubChunkHeight;   // height of chunk/block
+  unsigned long Stride;           // stride to use for overall data chunk
   unsigned long LineStride;       // stride of one line of data
-  unsigned long nChunks;          // number of chunks to process  
-} ProcessChunk;
+  unsigned long nSubChunks;       // number of chunks to process  
+} ProcessSubChunks;
 
 ```
 # Access Patterns of the Chunk/Blocks of Data
