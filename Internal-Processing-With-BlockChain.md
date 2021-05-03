@@ -4,7 +4,7 @@
 
 * [Genius Tokens Flow]()
 * [Super Genius Flow](/../../../supergenius/-/wikis/Processing-Workflow)
-* [AI Blocks]()
+* [AI Blocks](AI-Data-Blocks)
   * [Chunk Data Structure]()
 * [Transaction Blocks]()
 * [Temporary Processing DAG]()
