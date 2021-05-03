@@ -8,7 +8,7 @@ It also is very similar to how a GPU handles tiling.
 
 ![GPU-Tiling](uploads/5fc2c4a4dd7513f515c85fb699d64e18/GPU-Tiling.png)
 
-# Chunk Data Structure and Access Patterns
+# Chunk Data Structure
 
 ```
 typedef struct ProcessChunk {
@@ -22,6 +22,7 @@ typedef struct ProcessChunk {
 } ProcessChunk;
 
 ```
+# Access Patterns of the Chunk/Blocks of data
 
 The block stride is the number of bytes to get you to the next block. 
 * if block stride = width of block in bytes, then processing of blocks source the blocks horizontally.
