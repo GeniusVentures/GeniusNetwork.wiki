@@ -1,0 +1,39 @@
+# AI Processing Data blocks pulled from ipfs via UUID
+
+Chunk processing is similar to how jpeg blocks are processed but block size can be anything 4x4, 8x8, 12x16, etc.  
+
+![8-x-8-blocks-of-JPEG-image](uploads/7ec6dad3dd29314b31f55e19889bd1d5/8-x-8-blocks-of-JPEG-image.png)
+
+It also is very similar to how a GPU handles tiling.
+
+![GPU-Tiling](uploads/5fc2c4a4dd7513f515c85fb699d64e18/GPU-Tiling.png)
+
+# Chunk Data Structure and Access Patterns
+
+```
+typedef struct ProcessChunk {
+  UUID chunkID;                   // unique process chunk ID
+  unsigned long Offset;           // offset into data
+  unsigned long Width;            // width of chunk/block
+  unsigned long Height;           // height of chunk/block
+  unsigned long Stride;           // stride of data chunk
+  unsigned long LineStride;       // stride of one line of data
+  unsigned long nChunks;          // number of chunks to process  
+} ProcessChunk;
+
+```
+
+The block stride is the number of bytes to get you to the next block. 
+* if block stride = width of block in bytes, then processing of blocks source the blocks horizontally.
+* if block stride = line width of data * height of block, then processing of blocks source the blocks vertically
+* Other access patterns can be achieved
+  * for instance if block stride = 2 * width of data * height of block, then processing of blocks will source every 2nd block in the horizontal direction
+
+Those parameters allow you sample in any pattern.  Blocks could be top to bottom in a column, you can sample in a row or even diagonally given block stride value
+
+The line stride is the number of bytes to get you to the next line in the block (usually the width of the data).  
+
+The block width is the number of bytes in single line of a block.  Height of the block is the number of lines of the block.
+
+Offset is starting byte position of ipfs data.
+
