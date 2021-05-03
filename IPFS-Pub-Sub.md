@@ -24,7 +24,7 @@ Each processing node will use the function in Genius SDK to get MicroJob and the
 
 ```cpp
 typedef struct JOB {
-  byte *data;                    // source block data to be processed
+  UUID ipfsBlock;                // source block data to be processed
   unsigned long blockLen;        // a single block length
   unsigned long numBlocks;       // Total number of blocks to be processed
   PUBSUBCHANNEL resultsChannel;  // which channel to publish results to.
@@ -40,11 +40,12 @@ typedef struct ProcessChunk {
 } ProcessChunk;
 
 typedef struct MICROJOB {
-  byte *data;
-  ProcessChunk chunksToProcess[];
-  unsigned long datalen;
-  PUBSUBCHANNEL resultsChannel;
-  unsigned long resultHash;
+  UUID ipfsBlock;                 // source block data to be processed
+  ProcessChunk chunksToProcess[]; // array of chunks to process
+  unsigned long datalen;          // length of ipfsBlock?
+  PUBSUBCHANNEL resultsChannel;   // channel to publish results to
+  unsigned long resultHash;       // hash of results
+  unsigned long chunkHashes[];    // the hashes for each chunk
 } MICROJOB;
 
 DoProcessing(MICROJOB *mjob) {
