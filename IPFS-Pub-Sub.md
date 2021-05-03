@@ -30,8 +30,18 @@ typedef struct JOB {
   PUBSUBCHANNEL resultsChannel;  // which channel to publish results to.
 } JOB;
 
+typedef struct ProcessChunk {
+  UUID chunkID;                   // unique process chunk ID
+  unsigned long Offset;           // offset into data
+  unsigned long Stride;           // stride of data chunk
+  unsigned long Width;            // width of data
+  unsigned long LineStride;       // stride of one line of data
+  unsigned long nChunks;          // number of chunks to process  
+} ProcessChunk;
+
 typedef struct MICROJOB {
   byte *data;
+  ProcessChunk chunksToProcess[];
   unsigned long datalen;
   PUBSUBCHANNEL resultsChannel;
   unsigned long resultHash;
