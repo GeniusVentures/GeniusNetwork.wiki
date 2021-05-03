@@ -22,7 +22,7 @@ typedef struct ProcessChunk {
 } ProcessChunk;
 
 ```
-# Access Patterns of the Chunk/Blocks of data
+# Access Patterns of the Chunk/Blocks of Data
 
 The block stride is the number of bytes to get you to the next block. 
 * if block stride = width of block in bytes, then processing of blocks source the blocks horizontally.
