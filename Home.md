@@ -19,7 +19,7 @@ The code is based on the following patent
 - Distributed File System = ipfs-lite (already built) [Wiki/Repo](../../../GeniusVentures/ipfs-lite-cpp/wikis/IPFS-Lite-in-CPP)
 - Delivery/Storage Component – RocksDB with ipfs backing, CRDT library needs to be integrated as full DAG is stored on ifps and branch roots and sub-branches need to be synchronized
   - https://arxiv.org/abs/2004.00107 paper on similar system
-  - CRDT cpp library is available. [Repo](https://github.com/CBaquero/delta-enabled-crdts), [ipfs-lite](../../../GeniusVentures/ipfs-lite-cpp), [RocksDB](https://github.com/google/leveldb), [ifps pub/sub gossip](../../../GeniusVentures/ipfs-pubsub/) are already integrated.
+  - CRDT cpp library is available. [Repo](https://github.com/CBaquero/delta-enabled-crdts), [ipfs-lite](../../../GeniusVentures/ipfs-lite-cpp), [RocksDB](https://github.com/facebook/rocksdb/), [ifps pub/sub gossip](../../../GeniusVentures/ipfs-pubsub/) are already integrated.
 - CryptoToken Wallet = Flutter/Parabeac design and Dart code in development, Wallet is actually Wallet for two Crypto’s Genius Token (GNUS) and SuperGenius Token (SGNUS) and DApp combined. [Wiki/Repo](../../../GeniusVentures/GeniusWallet/wikis/Genius-Wallet)
 - Processing Component = Work to be done by for integration with Games/App Shader/OpenCL processing will be part of SDK. [Wiki/Repo](../../../GeniusVentures/supergenius/wikis/home#supergenius-processing-component-information)
 - Software Development Kit API = work to be done for interface to Processing Component and checking wallet balance for In-App Purchases. [Wiki/Repo](../../../GeniusVentures/GeniusSDK/wikis/Genius-SDK-Home-Page)
