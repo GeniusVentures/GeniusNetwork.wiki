@@ -27,13 +27,13 @@ The code is based on the following patent
 
 ### Please adhere to the coding standards documentation
 
-[Coding Standards.md](../../../GeniusVentures/GeniusTokens/-/blob/master/Coding%20Standards.md)
+[Coding Standards.md](../../../GeniusVentures/GeniusTokens/tree/master/Coding%20Standards.md)
 
 ### Preferred contributor guidelines
 
 - Use the develop branch unless you are working on a major change that you think will be hard to fix breaking the develop branch, or is a major feature then use a feature branch and do a pull request to the develop branch. 
 - Use git rebase instead of merge [Here's Why](https://spin.atomicobject.com/2017/04/23/maintain-clean-git-history/)
-- Pulls to master will be done on an as needed bases, since we are in MVP, this won't be very often.
+- Pulls to master will be done on an as-needed basis, since we are in MVP, this won't be very often.
 
 ### Also please read this blog about the appropriate way to use git rebase workflows.
 
