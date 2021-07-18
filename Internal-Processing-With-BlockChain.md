@@ -10,6 +10,6 @@
 * [Transaction Blocks]()
 * [Temporary Processing DAG]()
 * [Transfer Queue]()
-* [Hash Results](Verification-and-Hash-Results-from-Processing)
+* [Verification and Hash Results](Verification-and-Hash-Results-from-Processing)
 * [IPFS pub/sub](IPFS-Pub-Sub)
 * [Consensus Code]()
