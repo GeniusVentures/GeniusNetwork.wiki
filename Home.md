@@ -15,7 +15,7 @@ The code is based on the following patent
 - Generic BlockChain CryptoToken = Ethereum based smart contract using an Escrow like system that feeds the “Real” POW hash codes to Smart Contract to check consensus. [Wiki/Repo](../../../GeniusVentures/SuperGenius)
 - Communication Component = ipfs pub/sub using Gossip protocol. [Wiki/Repo](../../../GeniusVentures/ipfs-pubsub/wikis/IPFS-Pub-Sub-Gossip-CPP)
 - Proof of Work Component = partially built, but gathers all “real” POW from all nodes and passes them to the smart contract for consensus check
-- Directed Acyclic CryptoToken = Partially built DAG system built off of IPFS DAG, POW/POS Blended Consensys. [Wiki/Repo](../../../GeniusVentures/supergenius/wikis/SuperGenius-Token-Fast-DAG-based-blockchain)
+- Directed Acyclic CryptoToken = Partially built DAG system built off of IPFS DAG, POW/POS Blended Consensys. [Wiki/Repo](../../../GeniusVentures/supergenius/wikis/1.-Super-Genius-Home-Page)
 - Distributed File System = ipfs-lite (already built) [Wiki/Repo](../../../GeniusVentures/ipfs-lite-cpp/wikis/IPFS-Lite-in-CPP)
 - Delivery/Storage Component – RocksDB with ipfs backing, CRDT library needs to be integrated as full DAG is stored on ifps and branch roots and sub-branches need to be synchronized
   - https://arxiv.org/abs/2004.00107 paper on similar system
