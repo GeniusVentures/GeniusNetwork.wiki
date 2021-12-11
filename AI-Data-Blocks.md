@@ -26,7 +26,7 @@ typedef struct _JOB {
 ```
 
 # Chunk (Macro & Micro Job) Data Structure
-(Macro -> Grid in picture Block-n, Block M are Macro jobs, AC01, AC07 & Tiles in second picture are Microjobs)
+(Macro -> Grid in picture Block-n, Block m are Macro jobs, AC01, AC07 & Tiles in second picture are Microjobs)
 
 ```
 typedef struct PROCESSCHUNK {
