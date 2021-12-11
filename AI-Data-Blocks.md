@@ -15,13 +15,13 @@ It also is very similar to how a GPU handles tiling.
 
 ```
 typedef struct _JOB {
-  IPFSCID ipfsBlock;                // source block data to be processed
-  IPFSCID ipfsProgramBlock;         // can be an array 
+  IPFSCID ipfsBlock;             // source block data to be processed
+  IPFSCID ipfsProgramBlock;      // can be an array 
   unsigned long BlockLen;        // and ipfs block's length in bytes
   unsigned long BlockStride;     // Stride to use for access pattern
   unsigned long BlockLineStride; // Line stride in bytes to get to next block start
   float randomSeed;              // used to randomly choose verifier block
-  UUID resultsChannelUUID;           // results written to CRDT database unique ID (/blockchain/{BlockChainID}/{resultsChannelUUID}/{MacroJobUUID}/{MicrojobUUID}
+  UUID resultsChannelUUID;       // results written to CRDT database unique ID (/blockchain/{BlockChainID}/{resultsChannelUUID}/{MacroJobUUID}/{MicrojobUUID}
 } JOB;
 ```
 
