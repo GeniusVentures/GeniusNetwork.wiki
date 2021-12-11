@@ -8,18 +8,35 @@ It also is very similar to how a GPU handles tiling.
 
 ![GPU-Tiling](uploads/5fc2c4a4dd7513f515c85fb699d64e18/GPU-Tiling.png)
 
-# Chunk Data Structure
+
+# Job Data Structure
 
 ```
-typedef struct ProcessSubChunks {
-  UUID chunkID;                   // unique process chunk ID
+typedef struct _JOB {
+  IPFSCID ipfsBlock;                // source block data to be processed
+  IPFSCID ipfsProgramBlock;         // can be an array 
+  unsigned long BlockLen;        // and ipfs block's length in bytes
+  unsigned long BlockStride;     // Stride to use for access pattern
+  unsigned long BlockLineStride; // Line stride in bytes to get to next block start
+  float randomSeed;              // used to randomly choose verifier block
+  UUID resultsChannelUUID;           // results written to CRDT database unique ID (/blockchain/{BlockChainID}/{resultsChannelUUID}/{MacroJobUUID}/{MicrojobUUID}
+} JOB;
+```
+
+# Chunk (Macro & Micro Job) Data Structure
+
+```
+typedef struct PROCESSCHUNK {
+  IPFSCID dataChunkID;            // the UUID of the data chunk to be processed
+  IFPSCID programChunkID;         // the UUID of the program to run on the data (ipfs CID)
   unsigned long Offset;           // offset into data
   unsigned long SubChunkWidth;    // width of subchunk/subblock
   unsigned long SubChunkHeight;   // height of chunk/block
   unsigned long Stride;           // stride to use for overall data chunk
   unsigned long LineStride;       // stride of one line of data
-  unsigned long nSubChunks;       // number of chunks to process  
-} ProcessSubChunks;
+  unsigned long nSubChunks;       // number of chunks to process (this breaks down into microjobs) 
+  UUID chunkUUID;                 // the macro/micro job id to use for writing results
+} PROCESSCHUNK;
 
 ```
 # Access Patterns of the Chunk/Blocks of Data
