@@ -1,4 +1,4 @@
-# AI Processing Data blocks pulled from ipfs via UUID
+# AI Processing Data blocks pulled from ipfs via IPFS CID/UUID
 
 Chunk processing is similar to how jpeg blocks are processed but block size can be anything 4x4, 8x8, 12x16, etc.  
 
