@@ -9,7 +9,9 @@ It also is very similar to how a GPU handles tiling.
 ![GPU-Tiling](uploads/5fc2c4a4dd7513f515c85fb699d64e18/GPU-Tiling.png)
 
 
-# Job Data Structure
+# Job Data Structure. 
+
+(Picture of Soccer Player in Picture Above)
 
 ```
 typedef struct _JOB {
@@ -24,6 +26,7 @@ typedef struct _JOB {
 ```
 
 # Chunk (Macro & Micro Job) Data Structure
+(Macro -> Grid in picture Block-n, Block M are Macro jobs, AC01, AC07 & Tiles in second picture are Microjobs)
 
 ```
 typedef struct PROCESSCHUNK {
