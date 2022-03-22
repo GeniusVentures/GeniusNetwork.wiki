@@ -31,7 +31,7 @@ A Job could have 5 of these for 200 Megabytes of data
 
 The number of hashes generated would be 16 (MICROJOB_X_BLOCK_COUNT * MICROJOB_Y_BLOCK_COUNT) for each microjob.  These values are store with the processed data in the data storage (currently only IPFS).
 
-## Finalization (Signing) of Microblocks
+# Finalization (Signing) of Microblocks
 
 Once an Escrow is opened for a Job to be completed on the EVM blockchain (Ethereum, Polygon, etc). There are a few parameters stored in the blockchain for the job.  These will all be used with [Zokrates](https://github.com/Zokrates/ZoKrates) Solidity code for verification
 
