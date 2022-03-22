@@ -44,7 +44,7 @@ struct EscrowAIJob {
 Storage in Super Genius Blockchain DB/chain
 ``` Solidity
 struct ProcessedJobInfo {
-  uint microJobBlockNumber;        // the index of the microjob processes
+  uint microJobBlockNumber;        // the index of the microjob processed
   uint256 hashOfDataProcessed;     // hash of the data processed
   struct Hashes {
     uint256 blockHash;             // hash of base struct not including hashes & SliceParameterEncoding from AI Escrow Job & previous block hash
