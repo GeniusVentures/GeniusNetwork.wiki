@@ -66,7 +66,8 @@ struct ProcessedJobInfo {
 
 When calling Zokrates (ZKSnark) solidity code for signing of microjobs sets.
 * Assumes 10 microjob(s) * 10 blocks processes + 1 verify job * 10 blocks processed
-* Last node of this job, calculates and finds the verified hashes by scanning completed microjobs to find the verifier blocks that match one of the other hashOfDataProcessed hashes
+* Last node of this job, sends all hashes in an array and internal Zokrates code gets JOB id and starting pseudo random number to pick out the verifier nodes hashes and can index other nodes hashes for verification.  
+* The Solidity contract can also verify the merkle nodes match back up to the root hash of microjobs processed
 * This constructs the indices of the matches, step must be odd
     * i.e. Found matching hashOfDataProcessed in microjob 1 at index 5 etc., indices should match SliceParameterEncoding
         * Example (5, 6, 7, 8, 9, 0, 1, 2, 3, 4) hashed, step 1
