@@ -2,6 +2,16 @@
 
 A job is a set of data that will be processed using AI/ML learning/inference models and the results stored back into a stream (IPFS, websockets, FTP, etc).  Currently, we will only support IFPS.
 
+### Job Creation and Escrow
+When a Job request is started via the Wallet/Dapp, that node/device is responsible for opening an Escrow and depositing GNUS tokens to be distributed to the nodes that process the jobs. (Job Requestor)
+
+The Job Requestor will first make a read-only call to get a unique ID to be used as a pseudo random seed.
+
+This will be used as the starting point of a pseudo random number generator for slicing and selecting the verifier node of the JOB
+
+The Job Requestor then makes a call to the EVM contract (Polygon RPC call) to open up an Escrow.  This will cost MATIC gas fees and GNUS tokens, TODO:  Gasless fees how to do that?
+
+### Slicing
 A slicer slices the Job into Macro Jobs, Micro jobs using block size that as predefined default values.
 
 The slicing code will produce N+1 Microjobs.  The +1 is the verification data in which the slicer selects 1 block from each of the other microjob blocks randomly and places them into the N+1 microjob.  Nodes will not know if they are verifying or processing data.
@@ -39,6 +49,7 @@ Once an Escrow is opened for a Job to be completed on the EVM blockchain (Ethere
 struct EscrowAIJob {
    uint256 ownerAddress;
    uint256 SliceParameterEncoding;  // zkSnark encoding of slicing parameters & timestamp & previous Super Genius block hash
+   bool isFinalized;
 };
 ```
 Storage in Super Genius Blockchain DB/chain
@@ -63,6 +74,17 @@ When calling Zokrates (ZKSnark) solidity code for signing of microjobs sets.
 
 
 Pseudo Code function call in EVM contract. Zokrates encodes this into ZKSnark Solidity Code.  Calls to RPC blockchain will be gas free since these are just public view (read-only) functions.
+
+``` Solidity
+   // Close Escrow Code
+   CloseEscrow(uint256 jobID, uint256 signature, uint256 prevBlockHash, ProcessedJobInfo[] jobInfo, address nodeProcessors[], uint256 amounts[]) public {
+        require(EscrowAI.Jobs[jobID].finalized != true);
+        require(verifyZKSignature(jobInfo, prevBlockHash));
+        _mintBatch(nodeProcessors, amounts);
+        // set internal job finalized and
+        EscrowAI.Jobs[jobID].finalized = true;
+   }
+```
 
 ``` Solidity
    // Zokrates code
