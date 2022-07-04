@@ -64,7 +64,7 @@ struct ProcessedJobInfo {
 }
 ```
 
-When calling Zokrates (ZKSnark) solidity code for signing of microjobs sets.
+When calling Zokrates (ZKSnark) solidity code for signing of microjobs sets. [Zokrates Implementation Info](Zokrates-ZKSnark-Code-and-Solidity-Contract-Generator)
 * Assumes 10 microjob(s) * 10 blocks processes + 1 verify job * 10 blocks processed
 * Last node of this job, sends all hashes in an array and internal Zokrates code gets JOB id and starting pseudo random number to pick out the verifier nodes hashes and can index other nodes hashes for verification.  
 * The Solidity contract can also verify the merkle nodes match back up to the root hash of microjobs processed
