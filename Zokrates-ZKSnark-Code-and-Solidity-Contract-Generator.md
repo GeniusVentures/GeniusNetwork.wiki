@@ -1,6 +1,6 @@
 # Zokrates/ZKSnark Code and Solidity Contract Generator
 
-Zokrates is used to code up the ZKSnark circuit code to be able to verify the 'Random Stride Hash Parity Verifier Checks' (soon to be a patent application) system.
+Zokrates is used to code the ZKSnark circuit code to be able to verify the 'Random Stride Hash Parity Verifier Checks' (soon to be a patent application) system.
 
 You will need to compile Zokrates with rust compiler on your machine in the Zokrates submodule directory of THE TokenContracts repo https://github.com/GeniusVentures/TokenContracts.
 
