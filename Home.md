@@ -1,8 +1,8 @@
 # Home Page of GeniusTokens Project
 
-The code is based on the following patent
+The code is based on the following patent:
 
-[Distibuted General Purpose Computing System with CryptoToken Payment System](uploads/070cfcb3a4bba6ee503a78b658ca6895/Distibuted_General-Purpose_Computing_System_with_Cryptotoken_Payment_System-patent-pending.pdf)
+[Distibuted General Purpose Computing System with CryptoToken Payment System - Patent #US11451393](https://github.com/GeniusVentures/GeniusTokens/files/10827213/US11451393-final.pdf)
 
 ## This is the general flow of the Genius Tokens system
 
