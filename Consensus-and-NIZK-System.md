@@ -1,8 +1,7 @@
 ## SG Consensus Algorithm Implementation
 
-**SG Consensus protocol uses GOSSIP messages **
-
-System uses libp2p library for P2P Gossip messaging. 
+* SG Consensus algorithm is based on GOSSIP protocol.
+* System uses libp2p library for P2P Gossip messaging. 
 
 **Gossip Message Types**
 * BLOCK ANNOUNCE
