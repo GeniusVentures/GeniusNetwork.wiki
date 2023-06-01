@@ -1,8 +1,8 @@
 # C++ Coding Standards
 
-Revision 1.0\
-Created on June 26^th^, 2000\
-Last Revised on March 31^st^, 2020\
+Revision 1.0
+Created on June 26th, 2000
+Last Revised on March 31st, 2020
 Adapted from "C++ Coding Standards" The Corelinux Consortium
 
 [1. Scope](#scope)\
