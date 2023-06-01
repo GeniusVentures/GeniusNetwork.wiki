@@ -5,38 +5,6 @@ Created on June 26th, 2000
 Last Revised on March 31st, 2020
 Adapted from "C++ Coding Standards" The Corelinux Consortium
 
-[1. Scope](#scope)\
-[  1.1 Document Overview](#document-overview)\
-[2. General Principles](#general-principles)\
-[3. Comments](#comments)\
-[4. Code Layout](#code-layout)\
-[  4.1 Braces and Parenthesis](#braces-and-parenthesis)\
-[  4.2 Declarations](#declarations)\
-[  4.3 Keyword Constructs](#keyword-constructs)\
-[  4.4 Preprocessor](#preprocessor)\
-[  4.5 Spaces](#spaces)\
-[  4.6 Wrapping](#wrapping)\
-[5 Naming Conventions](#naming-conventions)\
-[  5.1 Files and Directories](#files-and-directories)\
-[6. Usage](#usage)\
-[  6.1 Conditionals](#conditionals)\
-[  6.2 Loop Constructs](#loop-constructs)\
-[  6.3 Data](#data)\
-[  6.4 Constructors and Destructor](#constructors-and-destructor)\
-[  6.5 Initialization](#initialization)\
-[  6.6 Declaration](#declaration)\
-[  6.7 Programming](#programming)\
-[  6.8 Class and Functions](#class-and-functions)\
-[  6.9 Templates and Template Functions](#templates-and-template-functions)\
-[  6.10 Inheritance](#inheritance)\
-[  6.11 Object-Oriented Considerations](#object-oriented-considerations)\
-[  6.12 Error Handling](#error-handling)\
-[  6.13 Exception Specification](#exception-specification)\
-[7. File Layout](#file-layout)\
-[8. Header File Layout](#header-file-layout)\
-[9. Special Care and Handling](#special-care-and-handling)\
-[10. References](#references)
-
 # 1. Scope
 
 The principle function of this document is to establish a consistent
