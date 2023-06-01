@@ -27,7 +27,7 @@ The code is based on the following patent:
 
 ### Please adhere to the coding standards documentation
 
-[Coding Standards.md](../../../GeniusVentures/GeniusTokens/tree/master/Coding%20Standards.md)
+[Coding Standards.md](CPP-Coding-Standards)
 
 ### Preferred contributor guidelines
 
