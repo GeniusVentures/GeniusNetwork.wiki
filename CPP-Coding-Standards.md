@@ -1217,7 +1217,6 @@ system include directories like this:
 ```
 # 10. References
 
-The Corelinux Consortium. The Corelinux C++ Coding Standards. [The
-Corelinux Consortium, 1.6 edition, May 2000a.](http://corelinux.sourceforge.net/cppstnd.php).  
+The Corelinux Consortium. The Corelinux C++ Coding Standards. [The Corelinux Consortium, 1.6 edition, May 2000a.](http://corelinux.sourceforge.net/cppstnd.php).  
 Erich Gamma, et. Al. [Design Patterns -- Elements of Reusable Object-Oriented Software](https://www.amazon.com/Design-Patterns-Elements-Reusable-Object-Oriented/dp/0201633612). Addison Wesley, Boston, MA, 1995.  
 Alan Shalloway. [Design Patterns Explained](https://www.amazon.com/Design-Patterns-Explained-Perspective-Oriented/dp/0321247140). Addison Wesley, Boston, MA. 2002.  
