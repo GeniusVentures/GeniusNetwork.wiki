@@ -182,12 +182,12 @@ a header file.
 
 **Standard 9** - Indentation level is (1) one tab or (4) four spaces.
 
-## 4.1. Braces and Parenthesis
+## 4.1. Braces and Parentheses
 
-Standard 10 Braces shall be aligned using Ulman style where the braces
+Standard 10 Braces are recommended to be aligned using Ulman style where the braces
 are at the same scope as the statement that proceeds them and the code
 within the braces is indented one level. Braces are always on a line by
-themselves.
+themselves.  
 ```
     void doSomething( void )
     {
@@ -229,7 +229,7 @@ themselves.
             }
     }
 ```
-\- OR -
+\- This is OK, but preferred Ulman style -
 ```
     void doSomething( void )
     {
@@ -349,7 +349,7 @@ line.
 ```
 ## 4.5. Spaces
 
-**[NOTE:]{.underline}** Adhere to the indentation standard.
+**[NOTE:]** Adhere to the indentation standard.
 
 **Standard 23** - Do not use spaces in object de-references.
 ```
