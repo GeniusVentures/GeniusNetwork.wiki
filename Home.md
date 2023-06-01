@@ -27,7 +27,7 @@ The code is based on the following patent:
 
 ### Please adhere to the coding standards documentation
 
-[Coding Standards.md](CPP-Coding-Standards)
+[C++ Coding Standards](CPP-Coding-Standards)
 
 ### Preferred contributor guidelines
 
