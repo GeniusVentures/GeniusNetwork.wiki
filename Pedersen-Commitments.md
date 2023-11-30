@@ -28,15 +28,15 @@ The mathematical representation of a PCBF commitment is expressed as:
 
 where:
 
--   <img src="./uploads/media/image8.png" style="height:0.125in" />
+-   <img src="./uploads/media/image8.png" height="0.125in" />
     > and
-    > <img src="./uploads/media/image2.png" style="height:0.125in" />
+    > <img src="./uploads/media/image2.png" height="0.125in" />
     > are the public generators of the group
 
--   [<img src="./uploads/media/image16.png" style="height:0.125in"/>](https://www.codecogs.com/eqnedit.php?latex=x#0)
+-   <img src="./uploads/media/image16.png" height="0.125in"/>
     > is the blinding factor
 
--   [<img src="./uploads/media/image31.png" style="height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=r#0)
+-   <img src="./uploads/media/image31.png" height="0.125in" />
     > is the value to be committed
 
 1.2 PCValue (Pedersen Commitment for Values)
@@ -47,19 +47,19 @@ blinding factor to maintain the confidentiality of the value.
 
 The mathematical representation of a PCValue commitment is expressed as:
 
-[<img src="./uploads/media/image40.gif" style="width:0.70833in;height:0.16667in" />](http://www.sciweavers.org/tex2img.php?bc=Transparent&fc=Black&im=jpg&fs=100&ff=modern&edit=0&eq=C%20%3D%20g%5Ev%20%C2%B7%20h%5Er#0)
+<img src="./uploads/media/image40.gif" width="0.70833in" height="0.16667in" />
 
 where:
 
--   [<img src="./uploads/media/image8.png" style="height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=g#0)
+-   <img src="./uploads/media/image8.png" height="0.125in" />
     > and
-    > [<img src="./uploads/media/image2.png" style="height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=h#0)
+    > <img src="./uploads/media/image2.png" height="0.125in" />
     > are the public generators of the group
 
--   [<img src="./uploads/media/image36.png" style="height:0.125in"/>](https://www.codecogs.com/eqnedit.php?latex=v#0)
+-   <img src="./uploads/media/image36.png" height="0.125in"/>
     > is the value to be committed
 
--   [<img src="./uploads/media/image31.png" style="height:0.125in"/>](https://www.codecogs.com/eqnedit.php?latex=r#0)
+-   <img src="./uploads/media/image31.png" height="0.125in"/>
     > is the blinding factor
 
 
@@ -81,54 +81,54 @@ PCValue leverage these principles to secure data.
 Updating the PCValue commitment involves modifying its value while
 maintaining the blinding factor associated with the original PCBF. This
 process differs from the simple addition of
-[<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0)
+<img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />
 and
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0).
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />.
 
 2.2.1 Updating the Blinding Factor
 
 To update the blinding factor, the following steps are performed:
 
 1.  Generate a random value: Choose a random value
-    > [<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+    > <img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
     > to act as the new blinding factor component.
 
 2.  Create a PCBF with zero blinding factor: Create a temporary PCBF
     > commitment using
-    > [<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+    > <img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
     > as the blinding factor and zero as the value.
 
 3.  Update the PCBF containing
-    > [<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0):
+    > <img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />:
     > Use Pedersen's AddMod operation to add the temporary PCBF
     > commitment to the original PCBF containing
-    > [<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0).
+    > <img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />.
     > This results in a modified PCBF with the updated blinding factor
-    > [<img src="./uploads/media/image11.png" style="width:0.51389in;height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=r_1%20%2B%20r_2#0).
+    > <img src="./uploads/media/image11.png" width="0.51389in" height="0.125in" />.
 
-<img src="./uploads/media/image41.png" style="width:6.5in;height:1.52778in" alt="graph LR A[Start] --&gt; B{Generate random blinding factor value r_2} B --&gt; C{Create PCBF with r_2 and 0 as blinding factor} C --&gt; D{Add temporary PCBF to original PCBF} D --&gt; E{Updates blinding factor: r_1 + r_2} E --&gt; F[&quot;End&quot;] " />
+<img src="./uploads/media/image41.png" width="6.5in" height="1.52778in" alt="graph LR A[Start] --&gt; B{Generate random blinding factor value r_2} B --&gt; C{Create PCBF with r_2 and 0 as blinding factor} C --&gt; D{Add temporary PCBF to original PCBF} D --&gt; E{Updates blinding factor: r_1 + r_2} E --&gt; F[&quot;End&quot;] " />
 
 The diagram depicts the process of updating the blinding factor values
 that will be used in a PCValue commitment using a zero-based blinding
 factor. It involves generating a random value
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0),
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />,
 creating a temporary PCBF with
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
 and zero as the blinding factor, adding the temporary PCBF to the
 original PCBF containing
-[<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0),
+<img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />,
 and updating the PCBF value to
-[<img src="./uploads/media/image11.png" style="width:0.51389in;height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=r_1%20%2B%20r_2#0),
+<img src="./uploads/media/image11.png" width="0.51389in" height="0.125in" />,
 which is the new blinding factor for the updated PCValue commitment
 value
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0),
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />,
 creating a temporary PCBF with
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
 and zero as the blinding factor, adding the temporary PCBF to the
 original PCBF containing
-[<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0),
+<img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />,
 and updating the PCBF value to
-[<img src="./uploads/media/image11.png" style="width:0.51389in;height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=r_1%20%2B%20r_2#0),
+<img src="./uploads/media/image11.png" width="0.51389in" height="0.125in" />,
 which is the new blinding factor for the updated PCValue commitment
 value
 
@@ -138,48 +138,48 @@ Once the blinding factor is updated, the PCValue commitment can be
 updated accordingly:
 
 1.  Calculate the new value: Determine the updated value
-    > [<img src="./uploads/media/image13.png" style="width:0.30556in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=v_%7Bnew%7D#0)
+    > <img src="./uploads/media/image13.png" width="0.30556in" height="0.11111in" />
     > by adding the original value
-    > [<img src="./uploads/media/image26.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=v_1#0)
+    > <img src="./uploads/media/image26.png" width="0.125in" height="0.11111in" />
     > to the new value
-    > [<img src="./uploads/media/image15.png" style="width:0.13889in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=v_2#0).
+    > <img src="./uploads/media/image15.png" width="0.13889in" height="0.11111in" />.
 
 2.  Create the updated PCValue commitment: Use the blinding factor
-    > [<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+    > <img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
     > and the new value
-    > [<img src="./uploads/media/image13.png" style="width:0.30556in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=v_%7Bnew%7D#0)
+    > <img src="./uploads/media/image13.png" width="0.30556in" height="0.11111in" />
     > to create the updated PCValue commitment
-    > [<img src="./uploads/media/image17.png" style="width:0.45833in;height:0.15278in" />](https://www.codecogs.com/eqnedit.php?latex=CV_%7Bnew%7D#0).
+    > <img src="./uploads/media/image17.png" width="0.45833in" height="0.15278in" />.
 
-3.  [<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+3.  <img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
     > is added to
-    > [<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0)
+    > <img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />
     > with the Pedersen addMod function.
 
-<img src="./uploads/media/image48.png" style="width:6.41146in;height:2.3125in" alt="graph LR A[Start] --&gt; B{Calculate new value: v_new = v_1 + v_2} B --&gt; C{Create updated PCValue commitment: C_V_new = g^v_new * h^r_2} C --&gt; D[&quot;End&quot;]" />
+<img src="./uploads/media/image48.png" width="6.41146in" height="2.3125in" alt="graph LR A[Start] --&gt; B{Calculate new value: v_new = v_1 + v_2} B --&gt; C{Create updated PCValue commitment: C_V_new = g^v_new * h^r_2} C --&gt; D[&quot;End&quot;]" />
 
 2.3 Opening the Updated Commitment
 
 To retrieve the stored value from the updated PCValue commitment, the
 original creator, who knows
-[<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0),
+<img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />,
 can use it along with
-[<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+<img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
 to validate the commitment and decode the value.
 
 1.  Decode the blinding factor: Use
-    > [<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0)
+    > <img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />
     > and
-    > [<img src="./uploads/media/image17.png" style="width:0.45833in;height:0.15278in" />](https://www.codecogs.com/eqnedit.php?latex=CV_%7Bnew%7D#0)
+    > <img src="./uploads/media/image17.png" width="0.45833in" height="0.15278in" />
     > to decode the updated blinding factor
-    > [<img src="./uploads/media/image11.png" style="width:0.51389in;height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=r_1%20%2B%20r_2#0).
+    > <img src="./uploads/media/image11.png" width="0.51389in" height="0.125in" />.
 
 2.  Calculate the value: Once
-    > [<img src="./uploads/media/image42.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_2#0)
+    > <img src="./uploads/media/image42.png" width="0.125in" height="0.11111in" />
     > is known, use it to calculate the stored value v from
-    > [<img src="./uploads/media/image17.png" style="width:0.45833in;height:0.15278in" />](https://www.codecogs.com/eqnedit.php?latex=CV_%7Bnew%7D#0)
+    > <img src="./uploads/media/image17.png" width="0.45833in" height="0.15278in" />
     > and
-    > [<img src="./uploads/media/image37.png" style="width:0.125in;height:0.11111in" />](https://www.codecogs.com/eqnedit.php?latex=r_1#0).
+    > <img src="./uploads/media/image37.png" width="0.125in" height="0.11111in" />.
 
 Mathematical Equations
 
@@ -188,23 +188,23 @@ summarized below:
 
 -   Updating Blinding Factor:
 
-[<img src="./uploads/media/image3.gif" style="width:1.125in;height:0.20833in" />](http://www.sciweavers.org/tex2img.php?bc=Transparent&fc=Black&im=jpg&fs=100&ff=modern&edit=0&eq=CB_%7Bnew%7D%20%3D%20g%5E0%20%C2%B7%20h%5E%7Br_2%7D#0)
+<img src="./uploads/media/image3.gif" width="1.125in" height="0.20833in" />
 
-[<img src="./uploads/media/image50.png" style="width:3.125in;height:0.16667in" />](https://www.codecogs.com/eqnedit.php?latex=CB_%7Bupdated%7D%20%3D%20PedersenAddMod(C_1%2C%20CB_%7Bnew%7D)#0)
+<img src="./uploads/media/image50.png" width="3.125in" height="0.16667in" />
 
 -   Updating Value:
 
-[<img src="./uploads/media/image10.png" style="width:1.11111in;height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=v_%7Bnew%7D%20%3D%20v_1%20%2B%20v_2#0)
+<img src="./uploads/media/image10.png" width="1.11111in" height="0.125in" />
 
-[<img src="./uploads/media/image5.gif" style="width:1.45833in;height:0.16667in" />](http://www.sciweavers.org/tex2img.php?bc=Transparent&fc=Black&im=jpg&fs=100&ff=modern&edit=0&eq=CV_%7Bnew%7D%20%3D%20g%5E%7Bv_%7Bnew%7D%7D%20%C2%B7%20h%5E%7Br_%7Bnew%7D%7D#0)
+<img src="./uploads/media/image5.gif" width="1.45833in" height="0.16667in" />
 
 -   Opening Updated Commitment:
 
-[<img src="./uploads/media/image49.gif" style="width:1.54167in;height:0.20833in" />](http://www.sciweavers.org/tex2img.php?bc=Transparent&fc=Black&im=jpg&fs=100&ff=modern&edit=0&eq=CB_%7Bupdated%7D%20%3D%20g%5Ev%20%C2%B7%20h%5E%7Br_1%20%2B%20r_2%7D#0)
+<img src="./uploads/media/image49.gif" width="1.54167in" height="0.20833in" />
 
-[<img src="./uploads/media/image44.png" style="width:2.34722in;height:0.18056in" />](https://www.codecogs.com/eqnedit.php?latex=r_2%20%3D%20DecodeValue(CB_%7Bupdated%7D)#0)
+<img src="./uploads/media/image44.png" width="2.34722in" height="0.18056in" />
 
-[<img src="./uploads/media/image47.gif" style="width:1.84722in;height:0.20833in" />](http://www.sciweavers.org/tex2img.php?bc=Transparent&fc=Black&im=jpg&fs=100&ff=modern&edit=0&eq=v%20%3D%20CV_%7Bnew%7D%20%C2%B7%20h%5E%7B-(r_1%20%2B%20r_2)%7D%20%3D%20g%5Ev#0)
+<img src="./uploads/media/image47.gif" width="1.84722in" height="0.20833in" />
 
 2.4 Enhanced Blinding Using Key Derivation Function and Ethereum Public
 Keys
