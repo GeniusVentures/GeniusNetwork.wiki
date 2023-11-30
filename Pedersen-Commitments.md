@@ -24,7 +24,7 @@ remains hidden.
 
 The mathematical representation of a PCBF commitment is expressed as:
 
-<img src="./uploads/media/image43.gif" style="width:0.73611in;height:0.16667in" />
+<img src="./uploads/media/image43.gif" width="0.73611in" height="0.16667in" />
 
 where:
 
