@@ -28,9 +28,9 @@ The mathematical representation of a PCBF commitment is expressed as:
 
 where:
 
--   [<img src="./uploads/media/image8.png" style="height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=g#0)
+-   <img src="./uploads/media/image8.png" style="height:0.125in" />
     > and
-    > [<img src="./uploads/media/image2.png" style="height:0.125in" />](https://www.codecogs.com/eqnedit.php?latex=h#0)
+    > <img src="./uploads/media/image2.png" style="height:0.125in" />
     > are the public generators of the group
 
 -   [<img src="./uploads/media/image16.png" style="height:0.125in"/>](https://www.codecogs.com/eqnedit.php?latex=x#0)
