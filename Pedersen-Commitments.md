@@ -1,241 +1,255 @@
-> This document provides an overview of an advanced cryptographic
-> concept involving two types of Pedersen commitments that are paired:
-> PCBF (Pedersen Commitment for Blinding Factors) and PCValue (Pedersen
-> Commitment for Values). It explores the mathematical foundation and
-> practical applications of these paired commitments in cryptographic
-> systems, including the use of a zero-based blinding factor in the PCBF
-> during operations on PCValue.
+## Pedersen Commitments Pairs for Blinding Factors and Values
 
-1.  Pedersen Commitments
+This document provides an overview of an advanced cryptographic concept
+involving two types of Pedersen commitments that are paired: PCBF
+(Pedersen Commitment for Blinding Factors) and PCValue (Pedersen
+Commitment for Values). It explores the mathematical foundation and
+practical applications of these paired commitments in cryptographic
+systems, including the use of a zero-based blinding factor in the PCBF
+during operations on PCValue.
 
-> Pedersen commitments are a cryptographic tool used for committing to a
-> chosen value while keeping it hidden, with the ability to reveal the
-> committed value later. They are widely used in various cryptographic
-> protocols to ensure data integrity and confidentiality.
+### 1\. Pedersen Commitments
 
-1.  PCBF (Pedersen Commitment for Blinding Factors)
+Pedersen commitments are a cryptographic tool used for committing to a
+chosen value while keeping it hidden, with the ability to reveal the
+committed value later. They are widely used in various cryptographic
+protocols to ensure data integrity and confidentiality.
 
-> The PCBF is a type of Pedersen commitment specifically designed to
-> securely handle blinding factors. Blinding factors are random values
-> used in cryptographic commitments to ensure that the actual value
-> remains hidden.
->
-> The mathematical representation of a PCBF commitment is expressed as:
+#### 1.1 PCBF (Pedersen Commitment for Blinding Factors)
 
-<img src="./uploads/media/image1.png" style="width:0.57555in;height:0.13031in" />
+The PCBF is a type of Pedersen commitment specifically designed to
+securely handle blinding factors. Blinding factors are random values
+used in cryptographic commitments to ensure that the actual value
+remains hidden.
 
-> where:
+The mathematical representation of a PCBF commitment is expressed as:
 
--   <img src="./uploads/media/image2.png" /><img src="./uploads/media/image3.png" />and
-    > are the public generators of the group
+![](./uploads/media/image49.gif)
 
--   <img src="./uploads/media/image4.png" />is the blinding factor
+where:
 
--   <img src="./uploads/media/image5.png" />is the value to be committed
+  - ![](./uploads/media/image2.png) and
+    ![](./uploads/media/image11.png) are the public generators of the
+    group
+    ![](./uploads/media/image38.png) is the blinding factor
+    ![](./uploads/media/image18.png) is the value to be committed
 
-    1.  PCValue (Pedersen Commitment for Values)
+#### 1.2 PCValue (Pedersen Commitment for Values)
 
-> The PCValue commitment is used to securely commit to actual values
-> such as account balances or transaction amounts. Like PCBF, it
-> utilizes a blinding factor to maintain the confidentiality of the
-> value.
->
-> The mathematical representation of a PCValue commitment is expressed
-> as:
+The PCValue commitment is used to securely commit to actual values such
+as account balances or transaction amounts. Like PCBF, it utilizes a
+blinding factor to maintain the confidentiality of the value.
 
-<img src="./uploads/media/image6.png" style="width:0.49229in;height:0.11583in" />
+The mathematical representation of a PCValue commitment is expressed as:
 
-> where:
+![](./uploads/media/image10.gif)
 
--   <img src="./uploads/media/image2.png" /><img src="./uploads/media/image3.png" />and
-    > are the public generators of the group
+where:
 
--   <img src="./uploads/media/image7.png" />is the value to be committed
+  - ![](./uploads/media/image2.png) and
+    ![](./uploads/media/image11.png) are the public generators of the
+    group
+    ![](./uploads/media/image30.png) is the value to be committed
+    ![](./uploads/media/image18.png) is the blinding factor
 
--   <img src="./uploads/media/image5.png" />is the blinding factor
+### 2\. Integration of PCBF and PCValue in Cryptographic Systems
 
-1.  Integration of PCBF and PCValue in Cryptographic Systems
+In advanced cryptographic systems, PCBF and PCValue work together to
+enhance security. While PCValue commitments secure actual values, PCBF
+commitments manage the blinding factors, adding an additional layer of
+security.
 
-> In advanced cryptographic systems, PCBF and PCValue work together to
-> enhance security. While PCValue commitments secure actual values, PCBF
-> commitments manage the blinding factors, adding an additional layer of
-> security.
+#### 2.1 Mathematical Foundation
 
-1.  Mathematical Foundation
+The mathematical foundation of Pedersen commitments relies on the
+properties of cyclic groups and modular arithmetic. Both PCBF and
+PCValue leverage these principles to secure data.
 
-> The mathematical foundation of Pedersen commitments relies on the
-> properties of cyclic groups and modular arithmetic. Both PCBF and
-> PCValue leverage these principles to secure data.
+#### 2.2 Updating the PCValue Commitment
 
-1.  Updating the PCValue Commitment
+Updating the PCValue commitment involves modifying its value while
+maintaining the blinding factor associated with the original PCBF. This
+process differs from the simple addition of
+![](./uploads/media/image1.png) and ![](./uploads/media/image32.png).
 
-> <img src="./uploads/media/image8.png" /><img src="./uploads/media/image9.png" />Updating
-> the PCValue commitment involves modifying its value while maintaining
-> the blinding factor associated with the original PCBF. This process
-> differs from the simple addition of and .
+##### 2.2.1 Updating the Blinding Factor
 
-1.  Updating the Blinding Factor
+To update the blinding factor, the following steps are performed:
 
-> To update the blinding factor, the following steps are performed:
+  - Generate a random value: Choose a random value
+    ![](./uploads/media/image32.png) to act as the new blinding factor
+    component.
 
-1.  <img src="./uploads/media/image9.png" />Generate a random value:
-    > Choose a random value to act as the new blinding factor component.
+    
+  - Create a PCBF with zero blinding factor: Create a temporary PCBF
+    commitment using ![](./uploads/media/image32.png) as the blinding
+    factor and zero as the value.
+    
 
-2.  <img src="./uploads/media/image9.png" />Create a PCBF with zero
-    > blinding factor: Create a temporary PCBF commitment using as the
-    > blinding factor and zero as the value.
+  - Update the PCBF containing ![](./uploads/media/image1.png): Use
+    Pedersen's AddMod operation to add the temporary PCBF commitment
+    to the original PCBF containing ![](./uploads/media/image1.png).
+    This results in a modified PCBF with the updated blinding factor
+    ![](./uploads/media/image24.png).
 
-3.  <img src="./uploads/media/image8.png" /><img src="./uploads/media/image8.png" /><img src="./uploads/media/image10.png" style="width:0.38542in" />Update
-    > the PCBF containing : Use Pedersen's AddMod operation to add the
-    > temporary PCBF commitment to the original PCBF containing . This
-    > results in a modified PCBF with the updated blinding factor .
+![](./uploads/media/image20.png)
 
-<img src="./uploads/media/image11.jpeg" style="width:4.86436in;height:1.14333in" />
+The diagram depicts the process of updating the blinding factor values
+that will be used in a PCValue commitment using a zero-based blinding
+factor. It involves generating a random value
+![](./uploads/media/image32.png), creating a temporary PCBF with
+![](./uploads/media/image32.png) and zero as the blinding factor, adding
+the temporary PCBF to the original PCBF containing
+![](./uploads/media/image1.png), and updating the PCBF value to
+![](./uploads/media/image24.png), which is the new blinding factor for
+the updated PCValue commitment value ![](./uploads/media/image32.png),
+creating a temporary PCBF with ![](./uploads/media/image32.png) and zero
+as the blinding factor, adding the temporary PCBF to the original PCBF
+containing ![](./uploads/media/image1.png), and updating the PCBF value
+to ![](./uploads/media/image24.png), which is the new blinding factor
+for the updated PCValue commitment value
 
-> <img src="./uploads/media/image9.png" /><img src="./uploads/media/image9.png" /><img src="./uploads/media/image8.png" /><img src="./uploads/media/image10.png" style="width:0.38542in" /><img src="./uploads/media/image9.png" /><img src="./uploads/media/image9.png" /><img src="./uploads/media/image8.png" /><img src="./uploads/media/image10.png" style="width:0.38542in" />The
-> diagram depicts the process of updating the blinding factor values
-> that will be used in a PCValue commitment using a zero-based blinding
-> factor. It involves generating a random value , creating a temporary
-> PCBF with and zero as the blinding factor, adding the temporary PCBF
-> to the original PCBF containing , and updating the PCBF value to ,
-> which is the new blinding factor for the updated PCValue commitment
-> value , creating a temporary PCBF with and zero as the blinding
-> factor, adding the temporary PCBF to the original PCBF containing ,
-> and updating the PCBF value to , which is the new blinding factor for
-> the updated PCValue commitment value
+##### 2.2.2 Updating the Value
 
-1.  Updating the Value
+Once the blinding factor is updated, the PCValue commitment can be
+updated accordingly:
 
-> Once the blinding factor is updated, the PCValue commitment can be
-> updated accordingly:
+  - Calculate the new value: Determine the updated value
+    ![](./uploads/media/image17.png) by adding the original value
+    ![](./uploads/media/image28.png) to the new value
+    ![](./uploads/media/image48.png).
 
-1.  <img src="./uploads/media/image12.png" style="width:0.22917in" /><img src="./uploads/media/image13.png" /><img src="./uploads/media/image14.png" style="width:0.10417in" />Calculate
-    > the new value: Determine the updated value by adding the original
-    > value to the new value .
 
-2.  <img src="./uploads/media/image9.png" /><img src="./uploads/media/image12.png" style="width:0.22917in" /><img src="./uploads/media/image15.jpeg" style="width:0.34375in;height:0.11458in" />Create
-    > the updated PCValue commitment: Use the blinding factor and the
-    > new value to create the updated PCValue commitment .
+  - Create the updated PCValue commitment: Use the blinding factor
+    ![](./uploads/media/image32.png) and the new value
+    ![](./uploads/media/image17.png) to create the updated PCValue
+    commitment ![](./uploads/media/image37.png). 
+    ![](./uploads/media/image32.png) is added to
+    ![](./uploads/media/image1.png) with the Pedersen addMod function.
 
-3.  <img src="./uploads/media/image9.png" /><img src="./uploads/media/image16.png" />is
-    > added to with the Pedersen addMod function.
+![](./uploads/media/image29.png)
 
-<img src="./uploads/media/image17.jpeg" style="width:4.82143in;height:1.74281in" />
+### 2.3 Opening the Updated Commitment
 
-1.  Opening the Updated Commitment
+To retrieve the stored value from the updated PCValue commitment, the
+original creator, who knows ![](./uploads/media/image1.png), can use it
+along with ![](./uploads/media/image32.png) to validate the commitment
+and decode the value.
 
-> <img src="./uploads/media/image8.png" /><img src="./uploads/media/image9.png" />To
-> retrieve the stored value from the updated PCValue commitment, the
-> original creator, who knows , can use it along with to validate the
-> commitment and decode the value.
+  - Decode the blinding factor: Use ![](./uploads/media/image1.png)
+    and ![](./uploads/media/image37.png) to decode the updated
+    blinding factor ![](./uploads/media/image24.png).
+    
 
-1.  <img src="./uploads/media/image8.png" /><img src="./uploads/media/image15.jpeg" style="width:0.34375in;height:0.11458in" /><img src="./uploads/media/image10.png" style="width:0.38542in" />Decode
-    > the blinding factor: Use and to decode the updated blinding factor
-    > .
+  - Calculate the value: Once ![](./uploads/media/image32.png) is
+    known, use it to calculate the stored value v from
+    ![](./uploads/media/image37.png) and
+    ![](./uploads/media/image1.png).
 
-2.  <img src="./uploads/media/image9.png" /><img src="./uploads/media/image15.jpeg" style="width:0.34375in;height:0.11458in" /><img src="./uploads/media/image8.png" />Calculate
-    > the value: Once is known, use it to calculate the stored value v
-    > from and .
+Mathematical Equations
 
-> Mathematical Equations
->
-> The mathematical equations for updating the PCValue commitment are
-> summarized below:
+The mathematical equations for updating the PCValue commitment are
+summarized below:
 
--   Updating Blinding Factor:
+  - Updating Blinding Factor:
 
-<img src="./uploads/media/image18.png" style="width:0.82012in;height:0.15187in" /><img src="./uploads/media/image19.jpeg" style="width:2.34375in;height:0.125in" />
+![](./uploads/media/image12.gif)
 
--   Updating Value:
+![](./uploads/media/image13.png)
 
-<img src="./uploads/media/image20.jpeg" style="width:0.81939in" /><img src="./uploads/media/image21.png" style="width:1.14023in;height:0.13031in" />
+  - Updating Value:
 
--   Opening Updated Commitment:
+![](./uploads/media/image5.png)
 
-<img src="./uploads/media/image22.png" style="width:1.20712in;height:0.16312in" /><img src="./uploads/media/image23.jpeg" style="width:1.76719in;height:0.13594in" /><img src="./uploads/media/image24.png" style="width:1.44637in;height:0.16312in" />
+![](./uploads/media/image8.gif)
 
-1.  Enhanced Blinding Using Key Derivation Function and Ethereum Public
-    > Keys
+  - Opening Updated Commitment:
 
-> To further augment the privacy and security aspects of the PCValue
-> commitments, an advanced technique involving a Key Derivation Function
-> (KDF) and dual encryption with Ethereum public keys has been
-> introduced. This method provides an additional layer of security,
-> particularly pertinent in the context of blockchain technology and
-> cryptocurrency transactions.
+![](./uploads/media/image22.gif)
 
-1.  Key Derivation Function (KDF)
+![](./uploads/media/image3.png)
 
-> A KDF is employed to create a set of sophisticated encryption keys
-> from an initial secret value. This secret value, fundamental in the
-> encryption process, yields robust keys crucial for maintaining
-> transaction privacy and security.
+![](./uploads/media/image39.gif)
 
-1.  Dual Encryption Process
+### 2.4 Enhanced Blinding Using Key Derivation Function and Ethereum Public Keys
 
-> Enhancing the blinding of PCValue commitments involves encrypting the
-> user's Ethereum wallet address, concatenated with a secret value from
-> the KDF. This concatenated string undergoes a two-step encryption
-> process:
+To further augment the privacy and security aspects of the PCValue
+commitments, an advanced technique involving a Key Derivation Function
+(KDF) and dual encryption with Ethereum public keys has been introduced.
+This method provides an additional layer of security, particularly
+pertinent in the context of blockchain technology and cryptocurrency
+transactions.
 
--   First Layer of Encryption: Utilizing the user's public Ethereum key,
-    > the ﬁrst layer of encryption ensures that the data is
-    > intrinsically linked to the user's identity within the Ethereum
-    > network.
+#### 2.4.1 Key Derivation Function (KDF)
 
--   Second Layer of Encryption: To bolster security, the same string is
-    > also encrypted using a backend or host’s public Ethereum key. This
-    > dual-layer
+A KDF is employed to create a set of sophisticated encryption keys from
+an initial secret value. This secret value, fundamental in the
+encryption process, yields robust keys crucial for maintaining
+transaction privacy and security.
 
-> approach signiﬁcantly enhances the commitment's resilience against
-> unauthorized access and potential security threats.
+#### 2.4.2 Dual Encryption Process
 
-1.  Application in Initial Blinding Value
+Enhancing the blinding of PCValue commitments involves encrypting the
+user's Ethereum wallet address, concatenated with a secret value from
+the KDF. This concatenated string undergoes a two-step encryption
+process:
 
-> This encrypted value serves as the initial blinding value for the
-> PCValue commitment. By starting with an account balance of zero, it
-> not only secures the commitment but also preserves the conﬁdentiality
-> of the account balance from the outset.
+  -  First Layer of Encryption: Utilizing the user's public Ethereum
+     key, the first layer of encryption ensures that the data is
+     intrinsically linked to the user's identity within the Ethereum
+     network.
+    
 
-1.  Consistency with PCBF
+  - Second Layer of Encryption: To bolster security, the same string
+    is also encrypted using a backend or host’s public Ethereum key. 
+    This dual-layer approach significantly enhances the commitment's
+    resilience against unauthorized access and potential security
+    threats.
 
-> In line with ensuring comprehensive security, the same initial
-> blinding value is employed in the initial PCBF and its commitment
-> value. This harmonization between PCValue and PCBF guarantees that
-> both the blinding factors and the values they safeguard are enveloped
-> within this enhanced privacy framework.
->
-> Conclusion
->
-> Pedersen commitments, speciﬁcally the paired use of PCBF (Pedersen
-> Commitment for Blinding Factors) and PCValue (Pedersen Commitment for
-> Values), stand as a powerful cryptographic tool in the realm of data
-> security and conﬁdentiality. These commitments allow for secure and
-> veriﬁable commitment to values while ensuring that only authorized
-> parties can reveal the committed values.
->
-> The integration of PCBF and PCValue in cryptographic systems has been
-> further advanced with the introduction of enhanced blinding
-> techniques. The use of a Key Derivation Function (KDF) combined with
-> dual encryption employing Ethereum public keys signiﬁcantly elevates
-> the security and privacy of these commitments. This innovative
-> approach ensures that both the values (such as account balances) and
-> the blinding factors (which protect these values) are enveloped in a
-> robust layer of privacy.
->
-> By encrypting the concatenated string of the user's Ethereum wallet
-> address and a secret KDF value with both the user’s and a
-> backend/host’s public keys, we achieve a dual-layered security
-> mechanism. This not only protects the PCValue commitments from
-> unauthorized access but also maintains the conﬁdentiality of account
-> balances from the onset. The consistency of this enhanced blinding
-> technique across both PCValue and PCBF further strengthens the overall
-> cryptographic system.
->
-> In conclusion, the use of paired PCBF and PCValue commitments,
-> complemented with advanced blinding techniques involving KDF and
-> Ethereum public keys, showcases a signiﬁcant stride in cryptographic
-> innovation. This approach not only fortiﬁes the privacy and security
-> of blockchain applications but also sets a new standard for
-> conﬁdentiality in various cryptographic protocols, including
-> zero-knowledge proofs and anonymous credentials.
+#### 2.4.3 Application in Initial Blinding Value
+
+This encrypted value serves as the initial blinding value for the
+PCValue commitment. By starting with an account balance of zero, it not
+only secures the commitment but also preserves the confidentiality of
+the account balance from the outset.
+
+#### 2.4.4 Consistency with PCBF
+
+In line with ensuring comprehensive security, the same initial blinding
+value is employed in the initial PCBF and its commitment value. This
+harmonization between PCValue and PCBF guarantees that both the blinding
+factors and the values they safeguard are enveloped within this enhanced
+privacy framework.
+
+### Conclusion
+
+Pedersen commitments, specifically the paired use of PCBF (Pedersen
+Commitment for Blinding Factors) and PCValue (Pedersen Commitment for
+Values), stand as a powerful cryptographic tool in the realm of data
+security and confidentiality. These commitments allow for secure and
+verifiable commitment to values while ensuring that only authorized
+parties can reveal the committed values.
+
+The integration of PCBF and PCValue in cryptographic systems has been
+further advanced with the introduction of enhanced blinding techniques.
+The use of a Key Derivation Function (KDF) combined with dual encryption
+employing Ethereum public keys significantly elevates the security and
+privacy of these commitments. This innovative approach ensures that both
+the values (such as account balances) and the blinding factors (which
+protect these values) are enveloped in a robust layer of privacy.
+
+By encrypting the concatenated string of the user's Ethereum wallet
+address and a secret KDF value with both the user’s and a backend/host’s
+public keys, we achieve a dual-layered security mechanism. This not only
+protects the PCValue commitments from unauthorized access but also
+maintains the confidentiality of account balances from the onset. The
+consistency of this enhanced blinding technique across both PCValue and
+PCBF further strengthens the overall cryptographic system.
+
+In conclusion, the use of paired PCBF and PCValue commitments,
+complemented with advanced blinding techniques involving KDF and
+Ethereum public keys, showcases a significant stride in cryptographic
+innovation. This approach not only fortifies the privacy and security of
+blockchain applications but also sets a new standard for confidentiality
+in various cryptographic protocols, including zero-knowledge proofs and
+anonymous credentials.
