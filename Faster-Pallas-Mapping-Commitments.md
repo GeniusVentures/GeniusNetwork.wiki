@@ -24,6 +24,10 @@ There are 3 actors in this scenario
       *	Verifier: The verification circuit in the zk-SNARK setup verifies that the signature was correctly used to sign the Revealer’s public key, ensuring the authenticity of the KDF creation process.
 6.	Additional Verification:
       *	Verifier: Uses the private parameter (from step 1) within the zk-SNARK to map the account balance off the Pallas curve and verify its range. This step checks for the correctness of the mapped values within certain expected ranges.
+      * Verifier: Other Parameters are passed as public parameters like min: 0, max 99, or min: 100 max: 1000
+        * This is to verify the range of transaction, if doing a transfer or deposit. 
+      * Verifier: Public Parameter -> destination starting balance, destination ending balance, mapped on pallas curve
+        * Pallas addition is Homomorphic, so need to possibly use PCBF described in [Pedersen Commitments](../Pedersen-Commitments) or if we can use a zero blinding factor on the additions
 7.	Revealer’s Role:
       *	Revealer: At any point, the Revealer can use their private key to decrypt the KDF generated in step 1 and access the private parameters. This could be used for auditing, verification, or other purposes where the Revealer needs to access the concealed information.
       
