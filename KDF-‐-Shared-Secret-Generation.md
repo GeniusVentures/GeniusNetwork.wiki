@@ -1,20 +1,20 @@
 # Key Derivation Function - Shared Secret Generation
 
-This module aims to generate a shared secret between the Proof System and the SuperGenius System. 
+This module aims to generate a shared secret between the Proof System and the SuperGenius System and a new derived key.
 
-The Proover will have it's own private keys for Ethereum/Bitcoin, which will be used to sign public keys from SuperGenius. The signed message will then be encoded with the public key, meaning SuperGenius could decode and verify the validity of the signed message.
+The Proover will have it's own private keys for Ethereum/Bitcoin, which will be used to sign public keys from SuperGenius. The signed message will be used as a seed for a new derived key to be created. Both data will be concatenated and encoded with a session key calculated using ECDH, meaning SuperGenius could decode and verify the validity of the signed message and retrieve the new derived key.
 
 This singed message is a private parameter for zksnarks, so it doesn't need encrypting for that purpose.
 
 This way for each Bitcoin/Ethereum address and SuperGenius key, there will be a unique value associated to it. An account key.
 
-For now the proposed interfaces will constitute of a method that received a private key and a public key string and returns a encrypted signed message of this key:
+For now the proposed interfaces will constitute of a method that received a private key and a public key string and returns a encrypted message with the signed data and the new derived key for this pair:
 ```
 string GenerateSharedSecret(const private_key &key, const string &sgnus_pub_key_value);
 ````
-Also another interface is one that will check if a encrypted secret is valid:
+The interface on the other side will enable the new key decoding and validate it by verifying the signature:
 ```
-bool CheckSharedSecret(const string &secret, const string &proover_key, const string &sgnus_key);
+scalar_field_value GetNewKeyFromSecret(const string &secret, const string &signer_key, const string &own_key);
 ```
-
+The result is a scalar value, that will be the new private key value.
 
