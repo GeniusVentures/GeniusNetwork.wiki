@@ -2,13 +2,13 @@
 
 This module aims to generate a shared secret between the Proof System and the SuperGenius System and a new derived key.
 
-The Proover will have it's own private keys for Ethereum/Bitcoin, which will be used to sign public keys from SuperGenius. The signed message will be used as a seed for a new derived key to be created. Both data will be concatenated and encoded with a session key calculated using ECDH, meaning SuperGenius could decode and verify the validity of the signed message and retrieve the new derived key.
+The Prover will have its own private keys for Ethereum/Bitcoin, which will be used to sign public keys from SuperGenius. The signed message will be used as a seed for creating a new derived key. Both data will be concatenated and encoded with a session key calculated using ECDH, meaning SuperGenius could decode and verify the validity of the signed message and retrieve the new derived key.
 
-This singed message is a private parameter for zksnarks, so it doesn't need encrypting for that purpose.
+This signed message is a private parameter for zksnarks, so it doesn't need encrypting.
 
-This way for each Bitcoin/Ethereum address and SuperGenius key, there will be a unique value associated to it. An account key.
+This way, each Bitcoin/Ethereum address and SuperGenius key will have a unique value associated with it- an account key.
 
-For now the proposed interfaces will constitute of a method that received a private key and a public key string and returns a encrypted message with the signed data and the new derived key for this pair:
+For now the proposed interfaces will constitute of a method that receives a private key and a public key string and returns a encrypted message with the signed data and the new derived key for this pair:
 ```
 string GenerateSharedSecret(const private_key &key, const string &sgnus_pub_key_value);
 ````
